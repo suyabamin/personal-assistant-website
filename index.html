@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Personal Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+</head>
+<body class="bg-slate-50 font-['Inter'] text-slate-800">
+    <div id="app">
+        <!-- Navigation / Header -->
+        <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-2 cursor-pointer" id="logo-home">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12L2.1 12.1"/><path d="M12 12v10"/><path d="M12 12l8.1 4.7"/></svg>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900">Smart Assistant</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div id="user-info" class="hidden items-center gap-3">
+                        <img id="user-avatar" class="w-8 h-8 rounded-full border border-slate-200" src="" alt="User">
+                        <span id="user-name" class="text-sm font-medium text-slate-600 hidden md:block"></span>
+                        <button id="btn-logout" class="text-sm text-red-500 hover:text-red-600 font-medium">Logout</button>
+                    </div>
+                    <button id="btn-login" class="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-all shadow-md shadow-blue-100">
+                        Sign in with Google
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold text-slate-900">Welcome back!</h2>
+                    <p class="text-slate-500">What would you like to manage today?</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Feature Cards -->
+                    <div class="feature-card group" data-section="notes">
+                        <div class="icon bg-blue-100 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/><path d="M9 13h6"/><path d="M9 17h3"/></svg>
+                        </div>
+                        <h3>Notes</h3>
+                        <p>Create and manage your rich-text notes synced with Google Sheets.</p>
+                    </div>
+
+                    <div class="feature-card group" data-section="pdfs">
+                        <div class="icon bg-red-100 text-red-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                        </div>
+                        <h3>PDF Save</h3>
+                        <p>Upload and organize your PDF documents in Google Drive.</p>
+                    </div>
+
+                    <div class="feature-card group" data-section="images">
+                        <div class="icon bg-emerald-100 text-emerald-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </div>
+                        <h3>Image Save</h3>
+                        <p>Store and gallery view your images from Google Drive.</p>
+                    </div>
+
+                    <div class="feature-card group" data-section="videos">
+                        <div class="icon bg-purple-100 text-purple-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+                        </div>
+                        <h3>Video Save</h3>
+                        <p>Upload videos to Drive and play them directly in your assistant.</p>
+                    </div>
+
+                    <div class="feature-card group" data-section="urls">
+                        <div class="icon bg-amber-100 text-amber-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </div>
+                        <h3>URL Manager</h3>
+                        <p>Save and categorize your favorite links in Google Sheets.</p>
+                    </div>
+
+                    <div class="feature-card group" data-section="chat">
+                        <div class="icon bg-indigo-100 text-indigo-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>AI Agent Chat</h3>
+                        <p>Interact with your data using our smart local assistant.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Sections (Hidden by default) -->
+            <section id="section-feature" class="hidden space-y-6">
+                <div class="flex items-center gap-4 mb-8">
+                    <button id="btn-back" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <h2 id="feature-title" class="text-2xl font-bold text-slate-900">Feature Name</h2>
+                </div>
+
+                <div id="feature-content">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Chat Button -->
+        <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+            <button id="btn-toggle-chat" class="w-14 h-14 bg-blue-600 text-white rounded-full shadow-xl shadow-blue-200 flex items-center justify-center hover:scale-110 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <div id="chat-window" class="hidden absolute bottom-20 right-0 w-80 md:w-96 h-[500px] bg-white rounded-2xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden">
+                <div class="p-4 bg-blue-600 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12L2.1 12.1"/><path d="M12 12v10"/><path d="M12 12l8.1 4.7"/></svg>
+                        </div>
+                        <span class="font-semibold">Assistant AI</span>
+                    </div>
+                    <button id="btn-close-chat" class="p-1 hover:bg-white/10 rounded">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50">
+                    <div class="chat-bubble bot">
+                        Hello! I'm your Smart Assistant. I can help you find notes, links, or files you've saved. What can I do for you?
+                    </div>
+                </div>
+                <div class="p-4 border-t border-slate-100 bg-white">
+                    <form id="chat-form" class="flex gap-2">
+                        <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 px-4 py-2 bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <button type="submit" class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-overlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+            <div id="modal-content" class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="global-loader" class="hidden fixed inset-0 bg-white/80 backdrop-blur-sm z-[100] flex items-center justify-center">
+            <div class="flex flex-col items-center gap-4">
+                <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-slate-600 font-medium">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

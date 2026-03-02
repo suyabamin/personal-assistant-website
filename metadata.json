@@ -1,0 +1,5 @@
+{
+  "name": "Smart Personal Assistant",
+  "description": "A production-ready personal assistant with Google Drive and Sheets integration for notes, files, and links.",
+  "requestFramePermissions": []
+}
